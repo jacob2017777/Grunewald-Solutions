@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grunewald Solutions | Websites for Sheboygan Small Businesses</title>
+  <meta name="description" content="Grunewald Solutions LLC builds, hosts and maintains websites for small businesses in Sheboygan, Wisconsin.">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green: #1f4d34;
+      --green-dark: #163a27;
+      --green-soft: #e6eee8;
+      --cream: #f6f3ea;
+      --ink: #1b2420;
+      --muted: #5b6862;
+      --line: #dcd8cc;
+      --radius: 14px;
+      --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--cream);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(246, 243, 234, 0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand svg { width: 34px; height: 34px; }
+    .brand span { font-family: "Cinzel", serif; font-weight: 800; font-size: 1.15rem; letter-spacing: 0.06em; color: var(--green); }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { text-decoration: none; font-weight: 500; font-size: 0.95rem; color: var(--muted); transition: color 0.2s var(--ease); }
+    .nav-links a:hover { color: var(--green); }
+
+    /* Buttons */
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 600;
+      padding: 13px 24px; border-radius: 10px;
+      transition: transform 0.15s var(--ease), background-color 0.2s var(--ease);
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-ghost { border: 1.5px solid var(--green); color: var(--green); }
+    .btn-ghost:hover { background: var(--green-soft); }
+
+    /* Hero */
+    .hero { padding: 96px 0 88px; text-align: center; }
+    .hero-logo { width: 88px; height: 88px; margin: 0 auto 22px; }
+    .hero h1 {
+      font-family: "Cinzel", serif; font-weight: 800;
+      font-size: clamp(2.4rem, 6vw, 4rem); letter-spacing: 0.04em;
+      color: var(--green); line-height: 1.1;
+    }
+    .tagline { margin-top: 18px; font-size: clamp(1.1rem, 2.2vw, 1.3rem); font-weight: 500; }
+    .hero p.lede { max-width: 580px; margin: 14px auto 0; color: var(--muted); }
+    .hero-actions { margin-top: 34px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* Sections */
+    section { padding: 84px 0; }
+    .section-alt { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .eyebrow { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green); }
+    h2 { font-size: clamp(1.7rem, 3.4vw, 2.2rem); font-weight: 700; margin-top: 8px; letter-spacing: -0.01em; }
+    .section-intro { color: var(--muted); max-width: 600px; margin-top: 10px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-top: 40px; }
+    .card {
+      background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 26px; transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+    }
+    .section-alt .card { background: var(--cream); }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(31, 77, 52, 0.08); }
+    .card .icon {
+      width: 42px; height: 42px; border-radius: 10px; background: var(--green-soft);
+      display: grid; place-items: center; margin-bottom: 16px; color: var(--green);
+    }
+    .card .icon svg { width: 22px; height: 22px; }
+    .card h3 { font-size: 1.08rem; font-weight: 600; }
+    .card p { color: var(--muted); margin-top: 6px; font-size: 0.96rem; }
+
+    .steps { counter-reset: step; }
+    .steps .card h3::before {
+      counter-increment: step; content: counter(step);
+      display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 10px;
+      border-radius: 50%; background: var(--green); color: #fff; font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: var(--green); color: #fff; border-radius: 20px;
+      padding: 56px 40px; text-align: center;
+    }
+    .contact-box .eyebrow { color: #b9d3c2; }
+    .contact-box h2 { color: #fff; }
+    .contact-box p { color: #d6e4da; max-width: 520px; margin: 12px auto 0; }
+    .contact-methods { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 32px; }
+    .contact-method {
+      display: flex; align-items: center; gap: 12px; text-decoration: none;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+      padding: 16px 22px; border-radius: 12px; text-align: left;
+      transition: background-color 0.2s var(--ease);
+    }
+    .contact-method:hover { background: rgba(255,255,255,0.15); }
+    .contact-method svg { width: 22px; height: 22px; flex-shrink: 0; }
+    .contact-method small { display: block; font-size: 0.75rem; color: #b9d3c2; text-transform: uppercase; letter-spacing: 0.08em; }
+    .contact-method strong { font-weight: 600; }
+
+    footer { padding: 36px 0; text-align: center; color: var(--muted); font-size: 0.88rem; }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 64px 0 60px; }
+      section { padding: 64px 0; }
+      .contact-box { padding: 44px 22px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 100 100">
+      <path d="M12 8 H88 V50 L50 94 L12 50 Z" fill="#1f4d34"/>
+      <path d="M50 18 L34 42 H66 Z M50 30 L28 56 H72 Z M50 42 L23 70 H77 Z" fill="#f6f3ea"/>
+      <rect x="46" y="70" width="8" height="9" fill="#f6f3ea"/>
+    </symbol>
+  </svg>
+
+  <header>
+    <div class="wrap nav">
+      <a href="#top" class="brand" aria-label="Grunewald Solutions home">
+        <svg><use href="#logo"/></svg>
+        <span>GRUNEWALD</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#how">How it works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <svg class="hero-logo" role="img" aria-label="Grunewald Solutions shield logo"><use href="#logo"/></svg>
+        <h1>Grunewald Solutions</h1>
+        <p class="tagline">Websites for Sheboygan small businesses.</p>
+        <p class="lede">We build, host and take care of your website, so your customers can find you online and you can get back to running your business.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Get in touch</a>
+          <a href="#services" class="btn btn-ghost">What we do</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="services" class="section-alt">
+      <div class="wrap">
+        <p class="eyebrow">Services</p>
+        <h2>Everything your website needs, handled</h2>
+        <p class="section-intro">One local business to call for your whole website, from the first design to every update after.</p>
+        <div class="grid">
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></div>
+            <h3>Website design</h3>
+            <p>A clean, custom site built around your business, your branding and your real hours, prices and photos.</p>
+          </div>
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+            <h3>Works on every phone</h3>
+            <p>Most customers will find you on their phone. Your site will look right on phones, tablets and computers.</p>
+          </div>
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+            <h3>Domain &amp; hosting</h3>
+            <p>We set up your web address and keep your site online. No tech accounts for you to manage.</p>
+          </div>
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+            <h3>Updates &amp; upkeep</h3>
+            <p>New prices, services or hours? Send us a text or email and we'll update your site.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <p class="eyebrow">How it works</p>
+        <h2>Simple from start to finish</h2>
+        <div class="grid steps">
+          <div class="card"><h3>We talk</h3><p>Tell us about your business and what you want customers to see.</p></div>
+          <div class="card"><h3>We build it</h3><p>We design your site using your logo, colors, photos and info.</p></div>
+          <div class="card"><h3>You go live</h3><p>Once you're happy with it, your site goes live on your own domain.</p></div>
+          <div class="card"><h3>We keep it running</h3><p>We host it, keep it up to date and make changes whenever you need them.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box">
+          <p class="eyebrow">Contact</p>
+          <h2>Let's get your business online</h2>
+          <p>Have a question or want to get started? Reach out and we'll get back to you.</p>
+          <div class="contact-methods">
+            <a class="contact-method" href="mailto:Jacob@grunewaldwebsolutions.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <span><small>Email</small><strong>Jacob@grunewaldwebsolutions.com</strong></span>
+            </a>
+
+            <!-- Text button -->
+            <a class="contact-method" href="sms:+19203167151">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span><small>Text</small><strong>(920) 316-7151</strong></span>
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      &copy; 2026 Grunewald Solutions LLC &middot; Sheboygan, Wisconsin
+    </div>
+  </footer>
+
+</body>
+</html>
